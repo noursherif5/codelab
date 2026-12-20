@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كود لاب – مذاكرة البرمجة والذكاء الاصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4ee;--card:#fbfbf7;--ink:#1d2a23;--mut:#6c776f;--line:#e2e5da;--g:#1f4d3a;--g2:#2b6a50;--sage:#e3ebd9;--acc:#6f9f6a;--ok:#2f8a4f;--bad:#c0392b;--code:#16241d;--codeink:#e4ece4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+button{font-family:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+/* sidebar (يمين في RTL) */
+.sb{background:var(--card);border-inline-end:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px 16px}
+.bx{width:38px;height:38px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font-family:'Fira Code',monospace;font-size:14px;direction:ltr}
+.brand b{display:block;font-size:17px;line-height:1.2}
+.brand small{color:var(--mut);font-size:12px}
+.lbl{font-size:11.5px;color:var(--mut);padding:8px 8px 4px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);padding:10px 12px;border-radius:12px;font-size:14.5px;font-weight:500;text-align:right}
+.nav button:hover{background:var(--bg)}
+.nav button.on{background:var(--sage);color:var(--g);font-weight:700}
+.nav i{font-style:normal;width:20px;text-align:center;opacity:.85}
+.sbcard{margin-top:auto;background:var(--sage);border-radius:16px;padding:12px}
+.sbcard b{font-size:13.5px;display:block}
+.sbcard small{color:var(--mut);font-size:12px}
+.bar{height:7px;border-radius:99px;background:#d3dccb;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .4s}
+/* main */
+.mn{padding:18px 26px 40px;min-width:0}
+.tb{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.crumb small{display:block;color:var(--mut);font-size:12px}
+.crumb b{font-size:15px}
+.chips{display:flex;gap:8px;align-items:center}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:13px;display:flex;gap:6px;align-items:center}
+.chip:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{background:linear-gradient(135deg,#e7eedd,#eef2e6);border:1px solid var(--line);border-radius:28px;padding:30px 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.tag{display:inline-flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:12.5px;color:var(--mut)}
+.hero h1{font-size:40px;line-height:1.35;margin:14px 0 8px;font-weight:700}
+.hero h1 span{color:var(--acc)}
+.hero p{color:var(--mut);margin:0 0 18px;font-size:15.5px;max-width:440px}
+.hb{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:600;font-size:14.5px;background:var(--g);color:#fff}
+.btn:hover{background:var(--g2)}
+.btn.alt{background:transparent;color:var(--ink);padding:11px 6px}
+.btn.line{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.done{background:var(--ok)}
+.note{margin-top:14px;font-size:12.5px;color:var(--mut)}
+.hero svg{width:100%;height:auto;border-radius:20px;display:block}
+/* sections */
+.sh{display:flex;justify-content:space-between;align-items:end;margin:26px 2px 10px}
+.sh small{color:var(--mut);font-size:12.5px;display:block}
+.sh h2{margin:0;font-size:19px}
+.sh a{color:var(--g);font-size:13px;font-weight:600;background:none;border:0}
+.two{display:grid;grid-template-columns:240px 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.big{font-size:34px;font-weight:700;line-height:1.1}
+.big sup{font-size:14px;color:var(--mut)}
+.pl{color:var(--mut);font-size:13px;display:flex;justify-content:space-between}
+.nl small{color:var(--acc);font-weight:600;font-size:12.5px}
+.nl h3{margin:2px 0 4px;font-size:20px}
+.nl p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:right;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.cc:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(31,77,58,.08)}
+.ic{width:42px;height:42px;border-radius:12px;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;font-family:'Fira Code',monospace;direction:ltr;margin-bottom:10px}
+.cc h3{margin:0 0 2px;font-size:16px}
+.cc p{margin:0 0 10px;color:var(--mut);font-size:12.5px;min-height:40px;line-height:1.6}
+.cc small{color:var(--mut);font-size:12px;display:block;margin-top:6px}
+.new{background:var(--acc);color:#fff;font-size:10.5px;border-radius:99px;padding:0 8px;margin-inline-start:6px;vertical-align:middle}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.search{flex:1 1 220px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;color:var(--ink)}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tab{border:0;background:none;color:var(--mut);padding:7px 14px;border-radius:10px;font-weight:600;font-size:13.5px}
+.tab.on{background:var(--g);color:#fff}
+.empty{color:var(--mut);text-align:center;padding:30px}
+/* course view */
+.back{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:600;margin-bottom:12px;font-size:14px}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:14px}
+.side h3{margin:0 0 10px;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.li{width:100%;display:flex;gap:8px;align-items:center;text-align:right;background:none;border:1px solid transparent;color:var(--ink);padding:9px 10px;border-radius:12px;font-size:14px;font-weight:500}
+.li:hover{background:var(--bg)}
+.li.on{background:var(--sage);border-color:#cfdcc4}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;color:#fff}
+.li.done .dot{background:var(--ok);border-color:var(--ok)}
+.lesson h2{margin:0 0 6px;font-size:22px}
+.lead{color:var(--mut);margin:0 0 12px}
+.box{background:var(--sage);border-radius:14px;padding:12px 16px;margin:12px 0}
+.box h4{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-inline-start:20px}
+.box li{margin:3px 0;font-size:14.5px}
+.codewrap{position:relative;margin:10px 0}
+pre{margin:0;background:var(--code);color:var(--codeink);border-radius:14px;padding:14px;overflow:auto;direction:ltr;text-align:left;font-family:'Fira Code',monospace;font-size:13.5px;line-height:1.6}
+.cp{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:3px 10px;font-size:12px}
+.qa{border:1px dashed var(--acc);border-radius:16px;padding:14px;margin-top:14px;background:var(--card)}
+.qa h4{margin:0 0 6px;font-size:14px;color:var(--acc)}
+.qa .q{font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:right;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:9px 12px;margin:6px 0;font-size:14.5px;font-family:inherit}
+.opt.ok{background:#dcf1e1;border-color:var(--ok);color:#14532d}
+.opt.bad{background:#fbe0dc;border-color:var(--bad);color:#7f1d1d}
+.fb{margin-top:6px;font-size:14px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* progress */
+.pr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border:0}
+.pr .ic{margin:0;width:36px;height:36px;font-size:12px}
+.pr div.m{flex:1}
+.pr .bar{margin-top:4px}
+.fl{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fl button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font-size:13px;color:var(--ink)}
+.fl button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tg{display:inline-block;font-size:12px;background:var(--sage);color:var(--g);border-radius:99px;padding:1px 10px;margin-bottom:6px}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:30px}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr}
+ .sb{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line)}
+ .brand{padding:0}.brand small,.lbl,.sbcard{display:none}
+ .nav{flex-direction:row}.nav button{white-space:nowrap;padding:8px 12px}
+ .mn{padding:14px}
+ .hero{grid-template-columns:1fr;padding:22px}.hero h1{font-size:30px}
+ .hero svg{order:-1}
+ .two,.layout{grid-template-columns:1fr}
+}
+
+.noreg .sb,.noreg .tb{display:none}
+.noreg .app{grid-template-columns:1fr}
+.regbox{max-width:480px;margin:30px auto 0}
+.regbox h1{font-size:28px;margin:10px 0 4px}
+.regbox p{color:var(--mut);margin:0 0 16px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.fld input,.fld select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:2px solid var(--acc);outline-offset:0}
+.err{color:var(--bad);font-size:13.5px;min-height:22px;margin:4px 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.info div{background:var(--bg);border-radius:12px;padding:8px 12px}
+.info small{color:var(--mut);display:block;font-size:12px}
+.info b{font-size:14.5px}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sb">
+  <div class="brand"><div class="bx">&lt;/&gt;</div><div><b>كود لاب</b><small>مساحة المذاكرة</small></div></div>
+  <div class="lbl">مساحة الدراسة</div>
+  <nav class="nav">
+   <button data-v="home" class="on"><i>⌂</i>الرئيسية</button>
+   <button data-v="paths"><i>▤</i>مسار التعلم</button>
+   <button data-v="practice"><i>✎</i>التمارين</button>
+   <button data-v="progress"><i>▥</i>تقدمي</button>
+  </nav>
+  <div class="sbcard"><b>كل خطوة تقرّبك أكثر</b><small id="sbTxt"></small><div class="bar"><i id="sbBar"></i></div></div>
+ </aside>
+
+ <div class="mn">
+  <div class="tb">
+   <div class="crumb"><small>أنت الآن في</small><b id="crumb">الرئيسية</b></div>
+   <div class="chips"><span class="av" id="av">ط</span></div>
+  </div>
+
+  <section class="view" id="reg"></section>
+  <section class="view on" id="home"></section>
+
+  <section class="view" id="paths">
+   <div class="tools">
+    <input class="search" id="q" type="search" placeholder="ابحث عن لغة أو مادة… (بايثون، SQL، شبكات عصبية)">
+    <div class="tabs">
+     <button class="tab on" data-t="all">الكل</button>
+     <button class="tab" data-t="lang">لغات البرمجة</button>
+     <button class="tab" data-t="ai">الذكاء الاصطناعي</button>
+    </div>
+   </div>
+   <div id="pathsBody"></div>
+  </section>
+
+  <section class="view" id="practice"></section>
+  <section class="view" id="progress"></section>
+
+  <section class="view" id="course">
+   <button class="back" id="back">← رجوع للمواد</button>
+   <div class="layout">
+    <aside class="panel side" id="side"></aside>
+    <article class="panel lesson" id="lesson"></article>
+   </div>
+  </section>
+  <footer>إعداد الطالبة: <span dir="ltr">Norhan Sharif Mohamed Zourob</span> · الرقم الجامعي: <span dir="ltr">120255703</span><br><span dir="ltr">University Of Palestine - Gaza · College of Information Technology - Multimedia</span><br>نسخة تجريبية (ديمو) – المحتوى مختصر لعرض الفكرة، ويمكن توسيعه ليشمل كل لغات البرمجة ومواد الكلية.</footer>
+ </div>
+</div>
+
+<script>
+const COURSES=[
+/* ============ لغات البرمجة ============ */
+{id:'py',track:'lang',name:'Python',ic:'Py',color:'#3776ab',desc:'لغة سهلة وقوية، مناسبة للبداية وللذكاء الاصطناعي.',lessons:[
+ {t:'المتغيرات وأنواع البيانات',d:'المتغير مكان في الذاكرة تحفظ فيه قيمة. بايثون تحدد النوع تلقائيًا دون أن تكتبه.',pts:['int للأعداد الصحيحة وfloat للكسرية','str للنصوص وbool لـ True/False','استخدم type() لمعرفة نوع أي قيمة'],
+  code:`name = "Ahmed"\nage = 20\ngpa = 3.5\nprint(type(gpa))   # <class 'float'>`,
+  q:{q:'ما نوع القيمة 3.5 في بايثون؟',o:['int','float','str'],a:1,e:'القيم العشرية من النوع float.'}},
+ {t:'الشروط والحلقات',d:'if لاتخاذ القرار، وfor/while للتكرار. المسافة البادئة (Indentation) هي التي تحدد حدود الكتلة.',pts:['range(n) تُنتج الأعداد من 0 إلى n-1','% تعطيك باقي القسمة','لا توجد أقواس معقوصة، المسافات هي الأساس'],
+  code:`for i in range(1, 6):\n    if i % 2 == 0:\n        print(i, "even")\n    else:\n        print(i, "odd")`,
+  q:{q:'ماذا تُنتج range(3)؟',o:['1, 2, 3','0, 1, 2','0, 1, 2, 3'],a:1,e:'تبدأ من 0 وتتوقف قبل 3.'}},
+ {t:'الدوال',d:'الدالة كتلة كود تُعرَّف مرة وتُستدعى عدة مرات، وتعيد قيمة عبر return.',pts:['الكلمة المفتاحية def لتعريف الدالة','يمكنك إعطاء معاملات قيمًا افتراضية','return تنهي الدالة وتعيد النتيجة'],
+  code:`def square(x):\n    return x * x\n\nprint(square(7))   # 49`,
+  q:{q:'ما الكلمة المفتاحية لتعريف دالة في بايثون؟',o:['function','def','fun'],a:1,e:'تُعرَّف الدالة بالكلمة def.'}}
+]},
+{id:'java',track:'lang',name:'Java',ic:'Jv',color:'#e76f00',desc:'لغة كائنية التوجه تُستخدم في تطبيقات الأندرويد والأنظمة الكبيرة.',lessons:[
+ {t:'البنية الأساسية للبرنامج',d:'كل برنامج جافا يعيش داخل كلاس، وتبدأ إمكانية التنفيذ من الدالة main.',pts:['اسم الملف يطابق اسم الكلاس العام','جافا لغة ذات أنواع صارمة (Strongly typed)','تُنهى كل جملة بفاصلة منقوطة ;'],
+  code:`public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, Java!");\n    }\n}`,
+  q:{q:'من أين يبدأ تنفيذ برنامج جافا؟',o:['من دالة main','من أول كلاس في الملف','من دالة start'],a:0,e:'نقطة البداية هي public static void main.'}},
+ {t:'الكلاسات والكائنات',d:'الكلاس قالب، والكائن (Object) نسخة منه. الـ Constructor يجهّز الكائن عند إنشائه.',pts:['new لإنشاء كائن جديد','this يشير للكائن الحالي','الخصائص تُحمى عادة بـ private'],
+  code:`class Student {\n    String name;\n    Student(String name) { this.name = name; }\n    void hello() { System.out.println("Hi " + name); }\n}\n\nStudent s = new Student("Omar");\ns.hello();`,
+  q:{q:'ما الكلمة المستخدمة لإنشاء كائن جديد؟',o:['create','new','make'],a:1,e:'نستخدم new لاستدعاء الـ Constructor.'}}
+]},
+{id:'c',track:'lang',name:'C',ic:'C',color:'#00599c',desc:'أساس علوم الحاسب: ذاكرة ومؤشرات وتحكم مباشر.',lessons:[
+ {t:'المصفوفات',d:'المصفوفة مجموعة عناصر من نفس النوع في أماكن متتالية بالذاكرة، والفهرسة تبدأ من 0.',pts:['الحجم يُحدد عند التعريف','لا يوجد فحص تلقائي لحدود المصفوفة','اسم المصفوفة يمثل عنوان أول عنصر'],
+  code:`#include <stdio.h>\nint main() {\n    int a[5] = {1, 2, 3, 4, 5};\n    for (int i = 0; i < 5; i++)\n        printf("%d ", a[i]);\n    return 0;\n}`,
+  q:{q:'ما فهرس أول عنصر في المصفوفة؟',o:['0','1','-1'],a:0,e:'الفهرسة في C تبدأ من الصفر.'}},
+ {t:'المؤشرات (Pointers)',d:'المؤشر متغير يخزن عنوان متغير آخر. العامل & يعطيك العنوان، والعامل * يعطيك القيمة المخزنة في العنوان.',pts:['int *p تعريف مؤشر لعدد صحيح','&x عنوان x','*p قيمة المتغير الذي يشير إليه p'],
+  code:`int x = 10;\nint *p = &x;\nprintf("%d", *p);   // 10\n*p = 25;            // x أصبحت 25`,
+  q:{q:'ماذا يُرجع العامل & أمام متغير؟',o:['قيمته','عنوانه في الذاكرة','حجمه'],a:1,e:'& يعيد عنوان المتغير.'}}
+]},
+{id:'cpp',track:'lang',name:'C++',ic:'C++',color:'#00599c',desc:'تجمع بين قوة C والبرمجة الكائنية والمكتبة القياسية.',lessons:[
+ {t:'البرمجة الكائنية OOP',d:'تقوم على التغليف (Encapsulation) والوراثة (Inheritance) وتعدد الأشكال (Polymorphism).',pts:['private: داخل الكلاس فقط','public: متاح من أي مكان','الوراثة بالعلامة : بعد اسم الكلاس'],
+  code:`class Account {\n    double balance = 0;\npublic:\n    void deposit(double v) { balance += v; }\n    double get() const { return balance; }\n};`,
+  q:{q:'من أين يمكن الوصول إلى الأعضاء private؟',o:['من أي مكان','من داخل الكلاس فقط','من الدالة main'],a:1,e:'الأعضاء private متاحة فقط داخل الكلاس (وأصدقائه).'}},
+ {t:'المكتبة القياسية STL',d:'تمنحك حاويات وخوارزميات جاهزة مثل vector وsort بدل كتابتها من الصفر.',pts:['vector مصفوفة ديناميكية الحجم','sort تحتاج بداية ونهاية النطاق','map لتخزين أزواج مفتاح-قيمة'],
+  code:`#include <vector>\n#include <algorithm>\nusing namespace std;\n\nvector<int> v = {3, 1, 2};\nsort(v.begin(), v.end());   // 1 2 3`,
+  q:{q:'ما الملف الذي نضمّنه لاستخدام vector؟',o:['<vector>','<array.h>','<list.h>'],a:0,e:'نستخدم #include <vector>.'}}
+]},
+{id:'cs',track:'lang',name:'C#',ic:'C#',color:'#68217a',desc:'لغة مايكروسوفت لتطبيقات الويب والويندوز والألعاب (Unity).',lessons:[
+ {t:'الخصائص Properties',d:'الخاصية تغلّف الحقل وتتيح لك قراءته وكتابته مع التحكم في الوصول.',pts:['get للقراءة وset للكتابة','يمكن جعل set خاصة private','تُغني عن دوال getX/setX'],
+  code:`class Student {\n    public string Name { get; set; }\n    public int Age { get; private set; }\n}\n\nvar s = new Student { Name = "Sara" };`,
+  q:{q:'ما وظيفة set في الخاصية؟',o:['قراءة القيمة','كتابة القيمة','حذف الكائن'],a:1,e:'set لتعيين القيمة.'}}
+]},
+{id:'js',track:'lang',name:'JavaScript',ic:'JS',color:'#d4a800',desc:'لغة الويب: تفاعل الصفحات وتطبيقات الواجهة والخلفية (Node.js).',lessons:[
+ {t:'let وconst والدوال السهمية',d:'استخدم const للقيم التي لا تُعاد إسنادها وlet للتي تتغير، وتجنب var.',pts:['const لا يمنع تعديل محتوى المصفوفة','الدالة السهمية صياغة مختصرة','القوالب النصية بعلامة الباك-تيك'],
+  code:`const add = (a, b) => a + b;\nlet total = add(2, 3);\nconsole.log(\`Total = \${total}\`);`,
+  q:{q:'أي كلمة تمنع إعادة إسناد المتغير؟',o:['let','var','const'],a:2,e:'const لا تقبل إعادة الإسناد.'}},
+ {t:'التعامل مع DOM',d:'الـ DOM تمثيل الصفحة كشجرة عناصر، ويمكنك اختيار العناصر وتعديلها والاستماع للأحداث.',pts:['querySelector يختار عنصرًا بمحدد CSS','addEventListener لربط الأحداث','textContent لتغيير النص بأمان'],
+  code:`const btn = document.querySelector('#go');\nbtn.addEventListener('click', () => {\n  document.querySelector('h1').textContent = 'Clicked!';\n});`,
+  q:{q:'ما الدالة التي تربط حدثًا بعنصر؟',o:['addEventListener','attachClick','onEvent'],a:0,e:'addEventListener هي الطريقة القياسية.'}}
+]},
+{id:'php',track:'lang',name:'PHP',ic:'php',color:'#777bb3',desc:'لغة خلفية (Backend) شائعة لبناء مواقع ديناميكية مع MySQL.',lessons:[
+ {t:'المتغيرات ومعالجة النماذج',d:'تبدأ المتغيرات بعلامة $، وتصلك بيانات النماذج عبر المصفوفتين $_GET و$_POST.',pts:['الدالة htmlspecialchars تحميك من هجمات XSS','تحقق دائمًا من المدخلات قبل استخدامها','echo لطباعة المخرجات'],
+  code:`<?php\n$name = htmlspecialchars($_POST['name'] ?? '');\necho "Welcome, " . $name;\n?>`,
+  q:{q:'بماذا تبدأ أسماء المتغيرات في PHP؟',o:['@','$','#'],a:1,e:'كل متغير يبدأ بالعلامة $.'}},
+ {t:'الاتصال بقاعدة البيانات (PDO)',d:'PDO واجهة آمنة للاتصال بقواعد البيانات، والاستعلامات المحضّرة تمنع حقن SQL.',pts:['استخدم prepare + execute','لا تدمج المدخلات داخل الاستعلام مباشرة','fetchAll تجلب كل الصفوف'],
+  code:`$pdo = new PDO("mysql:host=localhost;dbname=school", "root", "");\n$st = $pdo->prepare("SELECT * FROM students WHERE id = ?");\n$st->execute([5]);\n$row = $st->fetch();`,
+  q:{q:'ما أفضل وسيلة لمنع SQL Injection؟',o:['الاستعلامات المحضّرة','إخفاء النموذج','تكبير حقل الإدخال'],a:0,e:'الاستعلامات المحضّرة تفصل الأوامر عن البيانات.'}}
+]},
+{id:'sql',track:'lang',name:'SQL',ic:'SQL',color:'#0f766e',desc:'لغة الاستعلام عن قواعد البيانات وإدارتها.',lessons:[
+ {t:'SELECT والتصفية',d:'SELECT لاختيار الأعمدة، وFROM لتحديد الجدول، وWHERE لتصفية الصفوف، وORDER BY للترتيب.',pts:['* تعني كل الأعمدة','LIKE للبحث النصي','LIMIT لتحديد عدد النتائج'],
+  code:`SELECT name, gpa\nFROM students\nWHERE gpa >= 3.0\nORDER BY gpa DESC\nLIMIT 10;`,
+  q:{q:'أي جزء يُصفّي الصفوف؟',o:['ORDER BY','WHERE','FROM'],a:1,e:'WHERE تحدد الشرط الذي تحققه الصفوف.'}},
+ {t:'الربط JOIN',d:'JOIN يجمع بيانات من جدولين عبر عمود مشترك، مثل ربط الطلاب بالأقسام.',pts:['INNER JOIN: الصفوف المتطابقة فقط','LEFT JOIN: كل صفوف اليسار حتى بلا تطابق','يُفضّل استخدام أسماء مستعارة (Alias)'],
+  code:`SELECT s.name, d.title\nFROM students s\nINNER JOIN departments d\n  ON s.dept_id = d.id;`,
+  q:{q:'ماذا يُرجع INNER JOIN؟',o:['كل صفوف الجدولين','الصفوف المتطابقة في الجدولين','صفوف الجدول الأول فقط'],a:1,e:'يُرجع الصفوف التي لها تطابق في الجدولين.'}}
+]},
+{id:'web',track:'lang',name:'HTML & CSS',ic:'</>',color:'#e34f26',desc:'هيكل الصفحات وتنسيقها: أساس تطوير الويب.',lessons:[
+ {t:'وسوم HTML الدلالية',d:'الوسوم الدلالية تصف معنى المحتوى فتحسّن الوصولية ومحركات البحث.',pts:['header, nav, main, section, footer','h1 يظهر مرة واحدة في الصفحة غالبًا','alt لوصف الصور'],
+  code:`<main>\n  <section>\n    <h1>My Portfolio</h1>\n    <img src="me.jpg" alt="My photo">\n  </section>\n</main>`,
+  q:{q:'أي وسم يمثل المحتوى الرئيسي للصفحة؟',o:['<div>','<main>','<span>'],a:1,e:'<main> وسم دلالي للمحتوى الأساسي.'}},
+ {t:'التخطيط بـ Flexbox',d:'Flexbox يرتب العناصر في صف أو عمود ويوزع المساحة بينها بسهولة.',pts:['display: flex على الحاوية','justify-content للمحور الرئيسي','align-items للمحور العمودي'],
+  code:`.nav {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 12px;\n}`,
+  q:{q:'أي خاصية تفعّل Flexbox؟',o:['position: flex','display: flex','flex: on'],a:1,e:'نكتب display: flex على الحاوية.'}}
+]},
+{id:'kt',track:'lang',name:'Kotlin',ic:'Kt',color:'#7f52ff',desc:'اللغة الحديثة لتطبيقات الأندرويد.',lessons:[
+ {t:'الأمان من القيم الفارغة',d:'كوتلن تفصل بين الأنواع التي تقبل null وغيرها لتتجنب أخطاء NullPointerException.',pts:['String? تقبل null','?. استدعاء آمن','?: عامل إلفيس لقيمة افتراضية'],
+  code:`var name: String? = null\nprintln(name?.length ?: 0)   // 0`,
+  q:{q:'ماذا يعني الرمز ?. في كوتلن؟',o:['استدعاء آمن للقيم الفارغة','مقارنة نصية','تعريف متغير ثابت'],a:0,e:'?. ينفّذ الاستدعاء فقط إذا لم تكن القيمة null.'}}
+]},
+{id:'go',track:'lang',name:'Go',ic:'Go',color:'#00add8',desc:'لغة سريعة وبسيطة للخوادم والبرمجة المتزامنة.',lessons:[
+ {t:'Goroutines',d:'الـ Goroutine مهمة خفيفة تعمل بالتوازي مع غيرها، وتبدأ بكلمة go.',pts:['أخف بكثير من الخيوط التقليدية','القنوات (channels) للتواصل بينها','sync.WaitGroup لانتظار انتهائها'],
+  code:`go func() {\n    fmt.Println("running concurrently")\n}()`,
+  q:{q:'ما الكلمة التي تشغّل دالة كـ Goroutine؟',o:['async','go','thread'],a:1,e:'نضع go قبل استدعاء الدالة.'}}
+]},
+{id:'rs',track:'lang',name:'Rust',ic:'Rs',color:'#b7410e',desc:'أمان الذاكرة وأداء عالٍ دون مُجمّع قمامة.',lessons:[
+ {t:'الملكية Ownership',d:'لكل قيمة مالك واحد، وعندما يخرج المالك من النطاق تُحرَّر القيمة تلقائيًا.',pts:['الإسناد قد ينقل الملكية (move)','الاستعارة & تسمح بالقراءة دون نقل','هذا يمنع أخطاء الذاكرة وقت الترجمة'],
+  code:`let a = String::from("hi");\nlet b = a;          // نُقلت الملكية إلى b\n// println!("{}", a); // خطأ: a لم تعد صالحة`,
+  q:{q:'ماذا يحدث عند تنفيذ let b = a لنص String؟',o:['تُنسخ القيمة دائمًا','تُنقل الملكية إلى b','يُحذف b'],a:1,e:'الأنواع غير القابلة للنسخ تنتقل ملكيتها.'}}
+]},
+
+/* ============ الذكاء الاصطناعي ============ */
+{id:'ai1',track:'ai',isNew:true,name:'مقدمة في الذكاء الاصطناعي',ic:'AI',color:'#db2777',desc:'المفاهيم الأساسية، التاريخ، وأنواع الذكاء الاصطناعي.',lessons:[
+ {t:'ما هو الذكاء الاصطناعي؟',d:'هو بناء أنظمة تؤدي مهام تتطلب عادة ذكاءً بشريًا، مثل التعلم والاستنتاج والإدراك واتخاذ القرار.',pts:['ضيق (Narrow): مهمة محددة، وهو السائد اليوم','عام (AGI): يضاهي الإنسان، ما زال نظريًا','الوكيل الذكي (Agent) يدرك بيئته ويتصرف لتحقيق هدف'],
+  code:`# وكيل بسيط: منظم حرارة\ndef agent(temp):\n    if temp > 26: return "تشغيل التكييف"\n    if temp < 18: return "تشغيل التدفئة"\n    return "لا إجراء"\n\nprint(agent(30))`,
+  q:{q:'أي مما يلي مثال على ذكاء اصطناعي ضيق؟',o:['نظام يترجم النصوص فقط','آلة تفكر كالإنسان في كل المجالات','برنامج بلا بيانات'],a:0,e:'الذكاء الضيق يتخصص في مهمة واحدة كالترجمة.'}},
+ {t:'خوارزميات البحث',d:'كثير من مسائل الذكاء الاصطناعي تُحل بالبحث في فضاء الحالات: BFS وDFS وA*.',pts:['BFS يستخدم طابور (Queue) ويجد أقصر مسار بلا أوزان','DFS يستخدم مكدّس (Stack) ويتعمق أولًا','A* يضيف دالة تقدير (Heuristic) لتسريع البحث'],
+  code:`from collections import deque\n\ndef bfs(graph, start, goal):\n    q, seen = deque([[start]]), {start}\n    while q:\n        path = q.popleft()\n        node = path[-1]\n        if node == goal: return path\n        for n in graph[node]:\n            if n not in seen:\n                seen.add(n); q.append(path + [n])`,
+  q:{q:'ما بنية البيانات التي يعتمد عليها BFS؟',o:['المكدّس','الطابور','الشجرة الثنائية'],a:1,e:'BFS يوسّع العقد بالترتيب باستخدام الطابور.'}}
+]},
+{id:'ai2',track:'ai',isNew:true,name:'تعلم الآلة Machine Learning',ic:'ML',color:'#9333ea',desc:'التعلم من البيانات: الإشراف، التصنيف، الانحدار والتقييم.',lessons:[
+ {t:'أنواع التعلم',d:'تتعلم الآلة من البيانات بدل القواعد المكتوبة يدويًا، وتنقسم إلى ثلاثة أنواع رئيسية.',pts:['تحت الإشراف: بيانات مع إجابات (تصنيف/انحدار)','بدون إشراف: اكتشاف أنماط مثل العنقدة','التعزيزي: وكيل يتعلم بالمكافأة والعقاب'],
+  code:`# تصنيف (إشراف)   -> هل البريد مزعج؟\n# انحدار (إشراف)  -> توقّع سعر شقة\n# عنقدة (بدون)    -> تقسيم العملاء لمجموعات`,
+  q:{q:'تقسيم العملاء إلى مجموعات دون تسميات مسبقة هو؟',o:['تعلم تحت الإشراف','تعلم بدون إشراف','تعلم تعزيزي'],a:1,e:'العنقدة مثال كلاسيكي للتعلم بدون إشراف.'}},
+ {t:'الانحدار الخطي عمليًا',d:'نبني نموذجًا يتنبأ برقم من خلال خط يقلل الخطأ بين التوقعات والقيم الحقيقية.',pts:['قسّم البيانات إلى تدريب واختبار','fit للتدريب وpredict للتوقع','قيّم النموذج على بيانات لم يرها'],
+  code:`from sklearn.linear_model import LinearRegression\n\nX = [[1], [2], [3], [4]]   # ساعات المذاكرة\ny = [50, 60, 70, 80]       # الدرجة\n\nmodel = LinearRegression().fit(X, y)\nprint(model.predict([[5]]))   # ~ [90.]`,
+  q:{q:'لماذا نختبر النموذج على بيانات لم يتدرب عليها؟',o:['لتسريع التدريب','لقياس قدرته على التعميم','لزيادة حجم البيانات'],a:1,e:'لنكتشف الحفظ الزائد (Overfitting).'}}
+]},
+{id:'ai3',track:'ai',isNew:true,name:'الشبكات العصبية والتعلم العميق',ic:'NN',color:'#e11d48',desc:'العصبون، دوال التفعيل، الانتشار الخلفي وCNN.',lessons:[
+ {t:'العصبون الاصطناعي',d:'يضرب العصبون المدخلات في أوزان ويجمعها مع انحياز (Bias) ثم يمرر الناتج في دالة تفعيل.',pts:['الأوزان تتعدل أثناء التدريب','Sigmoid تعطي قيمة بين 0 و1','ReLU الأكثر استخدامًا في الطبقات المخفية'],
+  code:`import math\n\ndef neuron(x, w, b):\n    z = sum(i * j for i, j in zip(x, w)) + b\n    return 1 / (1 + math.exp(-z))   # sigmoid\n\nprint(neuron([1, 0], [0.5, -0.3], 0.1))`,
+  q:{q:'ما وظيفة دالة التفعيل؟',o:['إدخال لاخطية في الشبكة','حذف البيانات','حفظ النموذج'],a:0,e:'تمنح الشبكة قدرة على تعلم علاقات غير خطية.'}},
+ {t:'الانتشار الخلفي Backpropagation',d:'نحسب الخطأ عند المخرجات ثم نوزعه عكسيًا لتحديث الأوزان باستخدام الانحدار التدريجي.',pts:['دالة الخسارة تقيس الخطأ','معدل التعلم يتحكم في حجم الخطوة','تكرار العملية عبر عدة Epochs'],
+  code:`# تحديث وزن واحد بالانحدار التدريجي\nw = w - learning_rate * gradient`,
+  q:{q:'ماذا يضبط معدل التعلم (Learning Rate)؟',o:['حجم خطوة تحديث الأوزان','عدد الطبقات','حجم الصورة'],a:0,e:'خطوة كبيرة جدًا قد تتجاوز الحل، وصغيرة جدًا تبطئ التدريب.'}},
+ {t:'الشبكات الالتفافية CNN',d:'تستخدم مرشحات (Filters) تمسح الصورة لاستخراج السمات كالحواف والأشكال.',pts:['طبقة Convolution تستخرج السمات','طبقة Pooling تقلل الحجم','تُستخدم في الرؤية الحاسوبية'],
+  code:`import tensorflow as tf\nmodel = tf.keras.Sequential([\n  tf.keras.layers.Conv2D(32, 3, activation='relu', input_shape=(28,28,1)),\n  tf.keras.layers.MaxPooling2D(),\n  tf.keras.layers.Flatten(),\n  tf.keras.layers.Dense(10, activation='softmax')\n])`,
+  q:{q:'أي طبقة تستخرج السمات من الصورة؟',o:['Convolution','Dropout','Softmax'],a:0,e:'طبقة Convolution تطبق المرشحات لاستخراج السمات.'}}
+]},
+{id:'ai4',track:'ai',isNew:true,name:'معالجة اللغات والذكاء التوليدي',ic:'LLM',color:'#ea580c',desc:'NLP، Transformer، النماذج اللغوية الكبيرة.',lessons:[
+ {t:'أساسيات معالجة اللغة NLP',d:'نحوّل النص إلى رموز (Tokens) ثم إلى أرقام (Embeddings) ليتمكن النموذج من فهمه.',pts:['Tokenization تقسيم النص','Embedding تمثيل رقمي للمعنى','الكلمات المتقاربة معنًى تتقارب متجهاتها'],
+  code:`text = "I love AI"\ntokens = text.lower().split()\nprint(tokens)   # ['i', 'love', 'ai']`,
+  q:{q:'ما الـ Tokenization؟',o:['ضغط الملفات','تقسيم النص إلى وحدات','ترجمة النص'],a:1,e:'نقسم النص إلى كلمات أو أجزاء كلمات.'}},
+ {t:'Transformer والنماذج اللغوية الكبيرة',d:'يعتمد Transformer على آلية الانتباه (Attention) ليقيّم أهمية كل كلمة بالنسبة لباقي الكلمات في الجملة.',pts:['LLM يتدرب على توقع الكلمة التالية','Fine-tuning لتخصيصه لمهمة معينة','RAG يربطه بمصادر معرفة خارجية'],
+  code:`# فكرة Attention مبسّطة\n# scores = softmax(Q @ K.T / sqrt(d))\n# output = scores @ V`,
+  q:{q:'ما الفكرة المحورية في Transformer؟',o:['الالتفاف','الانتباه Attention','العنقدة'],a:1,e:'آلية الانتباه هي أساس البنية.'}}
+]},
+{id:'ai5',track:'ai',isNew:true,name:'أخلاقيات الذكاء الاصطناعي',ic:'⚖',color:'#0891b2',desc:'التحيز، الخصوصية، الشفافية والمسؤولية.',lessons:[
+ {t:'التحيز والخصوصية',d:'النموذج يتعلم من بياناته، فإذا كانت منحازة أو ناقصة جاءت قراراته منحازة. وحماية بيانات المستخدمين مسؤولية أساسية.',pts:['اختبر النموذج على فئات متنوعة','قلّل البيانات الشخصية المجمّعة','وفّر شرحًا لقرارات النموذج (Explainability)'],
+  code:`# قائمة فحص قبل النشر\n# [ ] بيانات متنوعة؟\n# [ ] موافقة المستخدمين؟\n# [ ] مراجعة بشرية للقرارات الحساسة؟`,
+  q:{q:'ما السبب الأشهر لتحيز النماذج؟',o:['بيانات تدريب منحازة','سرعة المعالج','لغة البرمجة'],a:0,e:'النموذج يعكس أنماط البيانات التي تعلم منها.'}}
+]}
+];
+
+/* ============ مادة إضافية ============ */
+const EXTRA={
+py:[
+ {t:'القوائم والقواميس',d:'القائمة (list) تحفظ عناصر مرتبة قابلة للتعديل، والقاموس (dict) يحفظ أزواج مفتاح ← قيمة للوصول السريع.',pts:['append تضيف عنصرًا في نهاية القائمة','المفاتيح في القاموس لا تتكرر','الفهرسة السالبة: nums[-1] آخر عنصر'],
+  code:`nums = [3, 1, 2]\nnums.append(5)\nnums.sort()            # [1, 2, 3, 5]\n\nstudent = {"name": "Ali", "age": 20}\nstudent["gpa"] = 3.4\nprint(student["name"])  # Ali`,
+  q:{q:'أي بنية تخزّن أزواج مفتاح-قيمة؟',o:['list','dict','tuple'],a:1,e:'القاموس dict مخصص للأزواج مفتاح-قيمة.'}},
+ {t:'التعامل مع الملفات',d:'نقرأ الملفات ونكتب فيها عبر open، والأفضل استخدام with لأنه يغلق الملف تلقائيًا حتى لو حدث خطأ.',pts:['"r" قراءة، "w" كتابة (تمسح القديم)، "a" إضافة','strip() تحذف الفراغ وسطر النهاية','حدد الترميز encoding="utf-8" للنصوص العربية'],
+  code:`with open("notes.txt", "w", encoding="utf-8") as f:\n    f.write("hello\\n")\n\nwith open("notes.txt", encoding="utf-8") as f:\n    for line in f:\n        print(line.strip())`,
+  q:{q:'ما فائدة استخدام with عند فتح ملف؟',o:['تسريع القراءة','إغلاق الملف تلقائيًا','تشفير الملف'],a:1,e:'with تضمن إغلاق الملف بعد انتهاء الكتلة.'}},
+ {t:'البرمجة الكائنية OOP',d:'نعرّف كلاسًا يجمع البيانات والدوال المرتبطة بها، ثم ننشئ منه كائنات. الدالة __init__ تجهّز الكائن عند إنشائه.',pts:['self تشير إلى الكائن الحالي','الوراثة: class B(A)','الخصائص التي تبدأ بشرطة سفلية تُعتبر داخلية'],
+  code:`class Student:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        return "Hi, " + self.name\n\ns = Student("Omar")\nprint(s.hello())`,
+  q:{q:'ما وظيفة الدالة __init__؟',o:['حذف الكائن','تجهيز الكائن عند إنشائه','طباعة الكائن'],a:1,e:'تعمل كالـ Constructor.'}},
+ {t:'معالجة الاستثناءات',d:'نحمي البرنامج من الانهيار عند الأخطاء المتوقعة باستخدام try وexcept.',pts:['except تلتقط نوع خطأ محدد','finally تُنفّذ دائمًا','لا تلتقط كل الأخطاء بـ except فارغة'],
+  code:`try:\n    n = int(input("Number: "))\n    print(10 / n)\nexcept ValueError:\n    print("Not a number")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")\nfinally:\n    print("Done")`,
+  q:{q:'أي كتلة تتعامل مع الخطأ عند حدوثه؟',o:['try','except','finally'],a:1,e:'except تلتقط الخطأ وتعالجه.'}}
+],
+java:[
+ {t:'الوراثة وتعدد الأشكال',d:'الكلاس الابن يرث خصائص ودوال الأب بـ extends، ويستطيع إعادة تعريف دالة بـ @Override.',pts:['super لاستدعاء الأب','الكلاس يرث من أب واحد فقط','Polymorphism: نفس الاستدعاء، سلوك مختلف'],
+  code:`class Animal {\n    void speak() { System.out.println("..."); }\n}\nclass Dog extends Animal {\n    @Override\n    void speak() { System.out.println("Woof"); }\n}\n\nAnimal a = new Dog();\na.speak();   // Woof`,
+  q:{q:'أي كلمة تُستخدم للوراثة في جافا؟',o:['inherits','extends','implements فقط'],a:1,e:'extends للوراثة من كلاس، وimplements للواجهات.'}},
+ {t:'ArrayList',d:'ArrayList مصفوفة ديناميكية الحجم من مكتبة java.util، تضيف وتحذف دون تحديد الحجم مسبقًا.',pts:['add وget وremove وsize','تتعامل مع الكائنات (Integer لا int)','استخدم for-each للمرور على العناصر'],
+  code:`import java.util.ArrayList;\n\nArrayList<Integer> list = new ArrayList<>();\nlist.add(10);\nlist.add(20);\nfor (int x : list) System.out.println(x);\nSystem.out.println(list.size());   // 2`,
+  q:{q:'ما ميزة ArrayList مقارنة بالمصفوفة العادية؟',o:['حجمها يتغير ديناميكيًا','أسرع دائمًا','تقبل أنواعًا مختلفة بلا قيود'],a:0,e:'يمكنها النمو والتقلص أثناء التشغيل.'}},
+ {t:'معالجة الاستثناءات',d:'نستخدم try/catch لالتقاط الأخطاء، وfinally لتنفيذ كود ضروري دائمًا مثل إغلاق الموارد.',pts:['Checked exceptions يجب التعامل معها','throw لرمي استثناء، throws لإعلانه','catch أكثر من نوع بالترتيب من الأخص للأعم'],
+  code:`try {\n    int[] a = new int[3];\n    a[5] = 1;\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.println("Bad index");\n} finally {\n    System.out.println("cleanup");\n}`,
+  q:{q:'أي كتلة تُنفَّذ دائمًا سواء حدث خطأ أم لا؟',o:['catch','finally','throw'],a:1,e:'finally تُنفَّذ في الحالتين.'}}
+],
+c:[
+ {t:'الدوال والتمرير بالمؤشر',d:'C تمرر القيم بالنسخة، فإذا أردت تعديل المتغير الأصلي مرر عنوانه عبر مؤشر.',pts:['void swap(int *a, int *b)','نستدعيها بـ swap(&x, &y)','بدون المؤشر لن يتغير الأصل'],
+  code:`void swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint x = 1, y = 2;\nswap(&x, &y);   // x=2, y=1`,
+  q:{q:'لماذا نمرر عنوان المتغير إلى الدالة؟',o:['لتعديل المتغير الأصلي','لتسريع الطباعة','لتغيير نوعه'],a:0,e:'التمرير بالنسخة لا يغيّر الأصل.'}},
+ {t:'الذاكرة الديناميكية',d:'malloc تحجز ذاكرة في الـ Heap أثناء التشغيل، ويجب تحريرها بـ free لتجنب تسرب الذاكرة.',pts:['تحقق من أن المؤشر ليس NULL','sizeof لحساب الحجم','كل malloc يقابله free'],
+  code:`#include <stdlib.h>\n\nint *p = (int*) malloc(5 * sizeof(int));\nif (p == NULL) return 1;\np[0] = 7;\nfree(p);`,
+  q:{q:'ما الدالة التي تحرّر ذاكرة حُجزت بـ malloc؟',o:['delete','free','release'],a:1,e:'free هي المقابل لـ malloc.'}}
+],
+cpp:[
+ {t:'المراجع References',d:'المرجع اسم بديل لمتغير موجود. تمرير المعامل بالمرجع يعدّل الأصل دون الحاجة لمؤشرات.',pts:['int &x تعريف مرجع','const & لتمرير الكائنات الكبيرة بلا نسخ','لا يمكن أن يكون المرجع فارغًا'],
+  code:`void inc(int &x) { x++; }\n\nint n = 5;\ninc(n);\ncout << n;   // 6`,
+  q:{q:'ماذا يحدث للمتغير الأصلي عند تمريره بالمرجع وتعديله؟',o:['يتغير','لا يتغير','يُحذف'],a:0,e:'المرجع هو نفس المتغير بإسم آخر.'}},
+ {t:'القوالب Templates',d:'القالب يتيح كتابة دالة أو كلاس واحد يعمل مع أنواع بيانات مختلفة.',pts:['template<typename T>','المترجم يولّد النسخة المناسبة','vector وmap مبنيان على القوالب'],
+  code:`template <typename T>\nT maxOf(T a, T b) {\n    return a > b ? a : b;\n}\n\ncout << maxOf(3, 7);      // 7\ncout << maxOf(2.5, 1.5);  // 2.5`,
+  q:{q:'ما فائدة القوالب؟',o:['كتابة كود واحد لأنواع متعددة','تسريع الترجمة','إخفاء الكود'],a:0,e:'تقلل التكرار وتحافظ على أمان الأنواع.'}}
+],
+cs:[
+ {t:'LINQ',d:'LINQ تتيح الاستعلام عن المجموعات بصيغة مختصرة تشبه SQL مباشرة داخل C#.',pts:['Where للتصفية','Select للتحويل','أضف using System.Linq'],
+  code:`using System.Linq;\n\nvar nums = new[] {1, 2, 3, 4, 5, 6};\nvar evens = nums.Where(n => n % 2 == 0)\n                .Select(n => n * n)\n                .ToList();   // 4, 16, 36`,
+  q:{q:'ماذا تفعل Where في LINQ؟',o:['تحذف المجموعة','تصفّي العناصر بشرط','تعدّ العناصر'],a:1,e:'Where ترجع العناصر التي تحقق الشرط.'}},
+ {t:'الواجهات Interfaces',d:'الواجهة عقد يحدد الدوال المطلوبة دون تنفيذها، والكلاس الذي يطبقها يلتزم بتنفيذها كلها.',pts:['يمكن لكلاس تطبيق أكثر من واجهة','تساعد على فصل الأجزاء وتسهّل الاختبار','أسماء الواجهات تبدأ عادة بحرف I'],
+  code:`interface IShape { double Area(); }\n\nclass Circle : IShape {\n    public double R;\n    public double Area() => Math.PI * R * R;\n}`,
+  q:{q:'هل يمكن لكلاس في C# تطبيق أكثر من واجهة؟',o:['نعم','لا','واجهة واحدة فقط'],a:0,e:'يمكن تطبيق عدة واجهات بالفصل بفواصل.'}}
+],
+js:[
+ {t:'map وfilter وreduce',d:'دوال مرتبة عليا على المصفوفات تحوّل البيانات وتصفّيها وتجمعها بدل الحلقات اليدوية.',pts:['map تعيد مصفوفة بنفس الطول','filter تعيد العناصر المطابقة للشرط','reduce تدمج المصفوفة في قيمة واحدة'],
+  code:`const nums = [1, 2, 3, 4];\nconst result = nums\n  .filter(n => n % 2 === 0)   // [2, 4]\n  .map(n => n * n)            // [4, 16]\n  .reduce((a, b) => a + b, 0); // 20`,
+  q:{q:'أي دالة تدمج عناصر المصفوفة في قيمة واحدة؟',o:['map','filter','reduce'],a:2,e:'reduce تجمّع العناصر في ناتج واحد.'}},
+ {t:'async / await والـ Promises',d:'العمليات البطيئة كجلب البيانات من الشبكة لا توقف الصفحة. await تنتظر نتيجة Promise داخل دالة async.',pts:['fetch ترجع Promise','استخدم try/catch لمعالجة الفشل','await تعمل داخل دالة async فقط'],
+  code:`async function load(url) {\n  try {\n    const res = await fetch(url);\n    const data = await res.json();\n    console.log(data);\n  } catch (err) {\n    console.error("Failed", err);\n  }\n}`,
+  q:{q:'أين يمكن استخدام await؟',o:['في أي مكان','داخل دالة async','داخل الحلقات فقط'],a:1,e:'await تتطلب دالة async (أو وحدة نمطية).'}},
+ {t:'الكائنات وJSON',d:'JSON صيغة نصية لتبادل البيانات. نحوّل الكائن إلى نص بـ stringify والنص إلى كائن بـ parse.',pts:['المفاتيح في JSON بين علامتي تنصيص مزدوجة','لا يدعم JSON الدوال','الوصول للخاصية بنقطة أو أقواس'],
+  code:`const student = { name: "Sara", gpa: 3.6 };\nconst text = JSON.stringify(student);\nconst back = JSON.parse(text);\nconsole.log(back.name);   // Sara`,
+  q:{q:'أي دالة تحوّل نص JSON إلى كائن؟',o:['JSON.parse','JSON.stringify','JSON.convert'],a:0,e:'parse تحوّل النص إلى كائن.'}}
+],
+php:[
+ {t:'الجلسات Sessions',d:'الجلسة تحفظ بيانات المستخدم على الخادم بين الصفحات، كحالة تسجيل الدخول.',pts:['استدعِ session_start() قبل أي مخرجات','$_SESSION مصفوفة تُحفظ فيها القيم','session_destroy() عند تسجيل الخروج'],
+  code:`<?php\nsession_start();\n$_SESSION['user'] = 'ali';\n\n// في صفحة أخرى:\nsession_start();\necho $_SESSION['user'];`,
+  q:{q:'ما الدالة التي يجب استدعاؤها أولًا لاستخدام الجلسات؟',o:['session_start()','start_session()','open_session()'],a:0,e:'session_start() تفعّل الجلسة.'}},
+ {t:'المصفوفات الترابطية',d:'تربط المفاتيح النصية بالقيم، وتُستخدم كثيرًا مع نتائج قواعد البيانات.',pts:['=> تربط المفتاح بالقيمة','foreach للمرور على الأزواج','isset للتأكد من وجود مفتاح'],
+  code:`<?php\n$student = ['name' => 'Sara', 'gpa' => 3.6];\nforeach ($student as $k => $v) {\n    echo "$k: $v\\n";\n}`,
+  q:{q:'ما الرمز الذي يربط المفتاح بقيمته في مصفوفة PHP؟',o:['->','=>','::'],a:1,e:'=> تربط المفتاح بالقيمة.'}}
+],
+sql:[
+ {t:'GROUP BY والدوال التجميعية',d:'نجمّع الصفوف بحسب عمود ونحسب عليها COUNT وSUM وAVG وMAX وMIN. وHAVING تصفّي المجموعات بعد التجميع.',pts:['WHERE قبل التجميع وHAVING بعده','COUNT(*) تعدّ الصفوف','كل عمود غير مجمّع يجب أن يظهر في GROUP BY'],
+  code:`SELECT dept_id, COUNT(*) AS n, AVG(gpa) AS avg_gpa\nFROM students\nGROUP BY dept_id\nHAVING COUNT(*) > 10;`,
+  q:{q:'أي جزء يصفّي المجموعات بعد GROUP BY؟',o:['WHERE','HAVING','LIMIT'],a:1,e:'HAVING تعمل على نتائج التجميع.'}},
+ {t:'INSERT وUPDATE وDELETE',d:'أوامر التعديل على البيانات. انتبه دائمًا لشرط WHERE في التعديل والحذف.',pts:['INSERT يضيف صفًا','UPDATE بلا WHERE يعدّل كل الصفوف','جرّب الشرط بـ SELECT قبل DELETE'],
+  code:`INSERT INTO students (name, gpa) VALUES ('Sara', 3.6);\n\nUPDATE students SET gpa = 3.8 WHERE id = 5;\n\nDELETE FROM students WHERE id = 9;`,
+  q:{q:'ماذا يحدث لو نفّذت UPDATE دون WHERE؟',o:['يتغير صف واحد','تتغير كل الصفوف','لا يحدث شيء'],a:1,e:'بدون شرط يشمل التعديل كل صفوف الجدول.'}},
+ {t:'المفاتيح والعلاقات',d:'المفتاح الأساسي PK يميّز كل صف، والمفتاح الأجنبي FK يربط جدولًا بآخر ويحافظ على سلامة البيانات.',pts:['PK فريد وغير فارغ','FK يشير إلى PK في جدول آخر','التطبيع يقلل التكرار'],
+  code:`CREATE TABLE departments (\n  id INT PRIMARY KEY,\n  title VARCHAR(50)\n);\nCREATE TABLE students (\n  id INT PRIMARY KEY,\n  name VARCHAR(50),\n  dept_id INT,\n  FOREIGN KEY (dept_id) REFERENCES departments(id)\n);`,
+  q:{q:'ما وظيفة المفتاح الأجنبي؟',o:['ربط جدول بجدول آخر','ترتيب الصفوف','تشفير البيانات'],a:0,e:'يربط عمودًا بمفتاح أساسي في جدول آخر.'}}
+],
+web:[
+ {t:'النماذج Forms',d:'النماذج تجمع بيانات المستخدم. كل حقل يحتاج name ليصل للخادم، وlabel لتحسين الوصولية.',pts:['method="post" للبيانات الحساسة','required يجعل الحقل إجباريًا','label for يربط النص بالحقل'],
+  code:`<form action="/save" method="post">\n  <label for="n">Name</label>\n  <input id="n" name="name" required>\n  <button type="submit">Send</button>\n</form>`,
+  q:{q:'أي خاصية تجعل حقل الإدخال إجباريًا؟',o:['must','required','needed'],a:1,e:'خاصية required تمنع الإرسال إذا كان الحقل فارغًا.'}},
+ {t:'CSS Grid',d:'Grid يرتب العناصر في صفوف وأعمدة معًا، وهو مثالي لتخطيط الصفحات والبطاقات.',pts:['display: grid على الحاوية','repeat(3, 1fr) ثلاثة أعمدة متساوية','gap للمسافات بين الخلايا'],
+  code:`.cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}`,
+  q:{q:'ماذا تعني repeat(3, 1fr)؟',o:['ثلاثة أعمدة متساوية','ثلاثة صفوف','ثلاث ألوان'],a:0,e:'تنشئ ثلاثة أعمدة بنفس الحصة من المساحة.'}},
+ {t:'التصميم المتجاوب',d:'نجعل الصفحة تتكيف مع حجم الشاشة باستخدام وسم viewport وMedia Queries.',pts:['ابدأ بتصميم الموبايل أولًا','وحدات نسبية مثل % وrem','اختبر على أحجام مختلفة'],
+  code:`<meta name="viewport" content="width=device-width, initial-scale=1">\n\n.cards { grid-template-columns: repeat(3, 1fr); }\n@media (max-width: 600px) {\n  .cards { grid-template-columns: 1fr; }\n}`,
+  q:{q:'ما الأداة التي تغيّر التنسيق حسب عرض الشاشة؟',o:['Media Query','Flexbox فقط','Keyframes'],a:0,e:'@media تطبق الأنماط بشرط على الشاشة.'}}
+],
+kt:[
+ {t:'الكلاسات البيانية Data Classes',d:'data class تولّد تلقائيًا toString وequals وcopy، وهي مناسبة لحمل البيانات.',pts:['val للقراءة فقط وvar للتعديل','copy تنشئ نسخة مع تغيير حقل','يُشترط وجود معامل واحد على الأقل'],
+  code:`data class User(val name: String, val age: Int)\n\nval u = User("Omar", 20)\nval older = u.copy(age = 21)\nprintln(older)   // User(name=Omar, age=21)`,
+  q:{q:'ماذا تفعل copy في data class؟',o:['تنشئ نسخة مع تعديل اختياري','تحذف الكائن','تقارن كائنين'],a:0,e:'تنسخ الكائن وتتيح تغيير بعض الحقول.'}},
+ {t:'العمليات على المجموعات',d:'كوتلن توفر دوال عليا مثل filter وmap وsum تجعل معالجة القوائم سهلة.',pts:['it هو المعامل الضمني في اللامدا','listOf قائمة غير قابلة للتعديل','mutableListOf قابلة للتعديل'],
+  code:`val nums = listOf(1, 2, 3, 4)\nval result = nums.filter { it % 2 == 0 }\n                 .map { it * it }\nprintln(result)   // [4, 16]`,
+  q:{q:'ماذا يمثل it داخل اللامدا؟',o:['المعامل الوحيد الضمني','اسم الدالة','قيمة ثابتة'],a:0,e:'it هو الاسم الافتراضي للمعامل الوحيد.'}}
+],
+go:[
+ {t:'الشرائح والخرائط',d:'Slice مصفوفة مرنة الحجم، وmap لتخزين أزواج مفتاح-قيمة.',pts:['append تضيف وتعيد شريحة جديدة','len تعطي الطول','تحقق من وجود المفتاح بـ v, ok := m[k]'],
+  code:`nums := []int{1, 2, 3}\nnums = append(nums, 4)\n\nages := map[string]int{"ali": 20}\nages["sara"] = 22\nfmt.Println(len(nums), ages["sara"])`,
+  q:{q:'ما الدالة التي تضيف عنصرًا إلى شريحة؟',o:['push','append','add'],a:1,e:'append تُرجع شريحة تتضمن العنصر الجديد.'}},
+ {t:'معالجة الأخطاء',d:'Go لا تستخدم try/catch؛ الدوال تعيد خطأً كقيمة، ونفحصه مباشرة.',pts:['القيمة الأخيرة المُرجعة هي error','nil تعني لا يوجد خطأ','تعامل مع الخطأ فورًا'],
+  code:`f, err := os.Open("data.txt")\nif err != nil {\n    log.Fatal(err)\n}\ndefer f.Close()`,
+  q:{q:'كيف نعرف أن العملية نجحت في Go؟',o:['err == nil','err == true','لا خطأ أبدًا'],a:0,e:'القيمة nil تعني عدم وجود خطأ.'}}
+],
+rs:[
+ {t:'الاستعارة Borrowing',d:'بدل نقل الملكية، نستعير القيمة عبر مرجع: & للقراءة المشتركة، و&mut للتعديل الحصري.',pts:['عدة مراجع للقراءة أو مرجع واحد للتعديل','المترجم يتحقق من ذلك وقت الترجمة','لا مراجع معلّقة (Dangling)'],
+  code:`fn length(s: &String) -> usize {\n    s.len()\n}\n\nlet text = String::from("hello");\nlet n = length(&text);\nprintln!("{} {}", text, n);   // text ما زالت صالحة`,
+  q:{q:'ماذا يمنح &mut؟',o:['قراءة فقط','تعديلًا حصريًا للقيمة','نقل الملكية'],a:1,e:'مرجع قابل للتعديل ولا يتعدد معه غيره.'}},
+ {t:'enum وmatch وOption',d:'الأنواع المعدودة تمثل حالات مختلفة، وmatch تجبرك على معالجة كل الحالات. Option تمثل قيمة قد تكون غائبة بدل null.',pts:['Some(x) أو None','match يجب أن يغطي كل الحالات','Result للتعامل مع الأخطاء'],
+  code:`enum Shape { Circle(f64), Rect(f64, f64) }\n\nfn area(s: &Shape) -> f64 {\n    match s {\n        Shape::Circle(r) => 3.14 * r * r,\n        Shape::Rect(w, h) => w * h,\n    }\n}`,
+  q:{q:'ما النوع الذي يمثل قيمة قد تكون غائبة في Rust؟',o:['null','Option','Void'],a:1,e:'Option يحل محل null بأمان.'}}
+],
+ai1:[
+ {t:'خوارزمية A* للبحث',d:'تختار A* العقدة ذات أقل قيمة f = g + h، حيث g التكلفة المقطوعة وh التقدير المتبقي للهدف.',pts:['تكون مثلى إذا كانت h مقبولة (لا تبالغ في التقدير)','تستخدم طابور أولوية','أسرع من BFS في الخرائط الكبيرة'],
+  code:`import heapq\n\ndef a_star(start, goal, neighbors, h):\n    pq = [(h(start), 0, start)]\n    best = {start: 0}\n    while pq:\n        f, g, node = heapq.heappop(pq)\n        if node == goal: return g\n        for nxt, cost in neighbors(node):\n            ng = g + cost\n            if ng < best.get(nxt, float("inf")):\n                best[nxt] = ng\n                heapq.heappush(pq, (ng + h(nxt), ng, nxt))`,
+  q:{q:'ماذا تساوي f(n) في A*؟',o:['g(n) + h(n)','g(n) - h(n)','h(n) فقط'],a:0,e:'التكلفة المقطوعة زائد التقدير المتبقي.'}},
+ {t:'الوكلاء الأذكياء',d:'الوكيل يلاحظ بيئته عبر المستشعرات ويؤثر فيها عبر المنفذات لتحقيق هدفه. وتتدرج أنواعه من الانعكاسي البسيط إلى المتعلم.',pts:['وكيل انعكاسي: يتصرف بحسب الحالة الحالية فقط','وكيل قائم على الهدف: يخطط للوصول','وكيل متعلم: يحسّن أداءه بالخبرة'],
+  code:`# حلقة الوكيل\nwhile True:\n    state = sense(environment)\n    action = decide(state)\n    act(environment, action)`,
+  q:{q:'أي وكيل يتصرف بناءً على الحالة الحالية فقط؟',o:['الانعكاسي البسيط','المتعلم','القائم على الهدف'],a:0,e:'لا يحتفظ بذاكرة أو خطة.'}}
+],
+ai2:[
+ {t:'أشجار القرار',d:'تقسم البيانات بسلسلة أسئلة (شروط) حتى تصل إلى قرار. سهلة التفسير وتصلح للتصنيف والانحدار.',pts:['كل عقدة تسأل عن خاصية','العمق الكبير يسبب Overfitting','Random Forest مجموعة أشجار'],
+  code:`from sklearn.tree import DecisionTreeClassifier\n\nX = [[2, 60], [8, 90], [1, 40], [9, 95]]  # ساعات المذاكرة، الحضور\ny = [0, 1, 0, 1]                          # 0 رسب، 1 نجح\n\nmodel = DecisionTreeClassifier(max_depth=2).fit(X, y)\nprint(model.predict([[7, 80]]))   # [1]`,
+  q:{q:'ما أبرز مزايا أشجار القرار؟',o:['سهولة تفسير القرار','لا تحتاج بيانات','تعمل دائمًا بدقة 100%'],a:0,e:'يمكن تتبع الشروط التي أدت للقرار.'}},
+ {t:'مقاييس التقييم',d:'الدقة وحدها قد تخدع في البيانات غير المتوازنة، لذا نستخدم Precision وRecall وF1 مع مصفوفة الالتباس.',pts:['Precision = TP / (TP + FP)','Recall = TP / (TP + FN)','F1 المتوسط التوافقي لهما'],
+  code:`from sklearn.metrics import classification_report\n\ny_true = [1, 0, 1, 1, 0, 1]\ny_pred = [1, 0, 0, 1, 0, 1]\nprint(classification_report(y_true, y_pred))`,
+  q:{q:'ماذا يقيس Recall؟',o:['نسبة الحالات الإيجابية الحقيقية التي اكتشفها النموذج','نسبة التوقعات الصحيحة كلها','سرعة التدريب'],a:0,e:'Recall = TP / (TP + FN).'}},
+ {t:'الإفراط في التعلم Overfitting',d:'يحفظ النموذج بيانات التدريب بما فيها الضوضاء فيفشل على بيانات جديدة. عكسه Underfitting حين يكون النموذج أبسط من اللازم.',pts:['خطأ تدريب منخفض وخطأ اختبار مرتفع = Overfitting','الحل: بيانات أكثر أو نموذج أبسط','Regularization وCross-validation'],
+  code:`from sklearn.model_selection import cross_val_score\n\nscores = cross_val_score(model, X, y, cv=5)\nprint(scores.mean())`,
+  q:{q:'أي مؤشر يدل على Overfitting؟',o:['أداء ممتاز في التدريب وضعيف في الاختبار','أداء ضعيف في الاثنين','أداء متساوٍ وممتاز'],a:0,e:'النموذج حفظ التدريب ولم يعمّم.'}},
+ {t:'العنقدة K-Means',d:'خوارزمية بدون إشراف تقسم البيانات إلى K مجموعات بحسب القرب من مراكز تُحدَّث تكراريًا.',pts:['حدد K مسبقًا','تتأثر بالقيم الشاذة','طبّع (Normalize) البيانات قبل التطبيق'],
+  code:`from sklearn.cluster import KMeans\n\nX = [[1, 2], [1, 4], [1, 0], [10, 2], [10, 4], [10, 0]]\nkm = KMeans(n_clusters=2, n_init=10).fit(X)\nprint(km.labels_)`,
+  q:{q:'ماذا يعني الرمز K في K-Means؟',o:['عدد المجموعات','عدد الميزات','عدد التكرارات'],a:0,e:'K هو عدد العناقيد المطلوبة.'}}
+],
+ai3:[
+ {t:'تدريب شبكة بـ Keras',d:'نعرّف الطبقات، ثم نحدد المحسّن ودالة الخسارة، ثم ندرّب عبر fit مع جزء للتحقق.',pts:['compile يحدد optimizer وloss','epochs عدد مرات المرور على البيانات','validation_split لمتابعة التعميم'],
+  code:`model.compile(optimizer="adam",\n              loss="sparse_categorical_crossentropy",\n              metrics=["accuracy"])\n\nmodel.fit(x_train, y_train, epochs=5, validation_split=0.1)`,
+  q:{q:'ما وظيفة validation_split؟',o:['تخصيص جزء للتحقق أثناء التدريب','تقسيم الشبكة','حذف بيانات'],a:0,e:'يقيس الأداء على بيانات لم يتدرب عليها.'}},
+ {t:'Dropout وتقليل الـ Overfitting',d:'Dropout يوقف نسبة عشوائية من العصبونات أثناء التدريب فيمنع الاعتماد الزائد على عصبونات بعينها.',pts:['النسبة الشائعة بين 0.2 و0.5','يعمل أثناء التدريب فقط','يمكن دمجه مع Early Stopping'],
+  code:`model = tf.keras.Sequential([\n  tf.keras.layers.Dense(128, activation="relu"),\n  tf.keras.layers.Dropout(0.5),\n  tf.keras.layers.Dense(10, activation="softmax")\n])`,
+  q:{q:'ما هدف Dropout؟',o:['تقليل الـ Overfitting','زيادة سرعة الإنترنت','تصغير الصور'],a:0,e:'يعمل كنوع من التنظيم (Regularization).'}}
+],
+ai4:[
+ {t:'تمثيل النص TF-IDF',d:'يزن الكلمة بتكرارها في المستند وندرتها عبر المستندات، فتُعطى الكلمات المميزة وزنًا أكبر من الشائعة.',pts:['TF: تكرار الكلمة في المستند','IDF: عكس شيوع الكلمة','أبسط من Embeddings لكنه لا يفهم المعنى'],
+  code:`from sklearn.feature_extraction.text import TfidfVectorizer\n\ndocs = ["I love AI", "AI loves data"]\nv = TfidfVectorizer()\nX = v.fit_transform(docs)\nprint(v.get_feature_names_out())`,
+  q:{q:'ماذا يقيس IDF؟',o:['ندرة الكلمة بين المستندات','طول المستند','عدد الأسطر'],a:0,e:'كلما قلّ ظهور الكلمة زاد وزنها.'}},
+ {t:'هندسة الأوامر وRAG',d:'جودة الأمر (Prompt) تحدد جودة الإجابة. وRAG يجلب مقاطع ذات صلة من مصادر موثوقة ويضيفها للأمر فيقل التأليف الخاطئ.',pts:['كن واضحًا وحدد الصيغة المطلوبة','أعطِ أمثلة (Few-shot) عند الحاجة','RAG: ابحث ثم ولّد الإجابة'],
+  code:`docs = search(question)\nprompt = "Context: " + docs + "\\nQuestion: " + question\nanswer = llm(prompt)`,
+  q:{q:'ما الفائدة الرئيسية من RAG؟',o:['ربط النموذج بمصادر معرفة حديثة وموثوقة','ضغط النموذج','تسريع التدريب'],a:0,e:'يقلل الهلوسة ويعتمد على مستندات فعلية.'}}
+],
+ai5:[
+ {t:'الشفافية والمسؤولية',d:'يجب أن نفهم لماذا اتخذ النظام قرارًا ما ومن يتحمل مسؤوليته، خاصة في الطب والتوظيف والقضاء.',pts:['Explainability: شرح القرار','Accountability: تحديد المسؤول','أبقِ إنسانًا في حلقة القرار الحساس'],
+  code:`# سجّل لكل قرار:\n# - النسخة المستخدمة من النموذج\n# - المدخلات والمخرجات\n# - من راجع القرار؟`,
+  q:{q:'لماذا تهم قابلية التفسير (Explainability)؟',o:['لنفهم أسباب القرار ونثق به','لتسريع النموذج','لتقليل الحجم'],a:0,e:'تساعد في كشف الأخطاء والتحيز وبناء الثقة.'}}
+]
+};
+COURSES.forEach(c=>{if(EXTRA[c.id])c.lessons.push(...EXTRA[c.id])});
+
+COURSES.push(
+{id:'ai6',track:'ai',isNew:true,name:'الرؤية الحاسوبية',ic:'CV',color:'#0d9488',desc:'كيف تفهم الحواسيب الصور: بكسلات، حواف، وكشف الكائنات.',lessons:[
+ {t:'الصورة كأرقام',d:'الصورة مصفوفة من البكسلات، وكل بكسل رقم (أو ثلاثة أرقام RGB). معالجة الصور هي عمليات حسابية على هذه المصفوفات.',pts:['الصورة الرمادية: مصفوفة ثنائية الأبعاد من 0 إلى 255','الصورة الملونة: ثلاث قنوات','الحجم يُكتب (الارتفاع، العرض، القنوات)'],
+  code:`import numpy as np\n\nimg = np.zeros((3, 3), dtype=np.uint8)\nimg[1, 1] = 255\nprint(img.shape)   # (3, 3)`,
+  q:{q:'كم قناة لونية في صورة RGB؟',o:['1','3','4'],a:1,e:'أحمر وأخضر وأزرق.'}},
+ {t:'كشف الحواف',d:'الحافة هي تغيّر مفاجئ في الشدة بين بكسلات متجاورة. تُستخدم كخطوة أولى لفهم الأشكال.',pts:['Sobel يحسب التدرج','Canny أشهر خوارزمية للحواف','يُفضّل تنعيم الصورة أولًا لتقليل الضوضاء'],
+  code:`import cv2\n\nimg = cv2.imread("photo.jpg", 0)\nblur = cv2.GaussianBlur(img, (5, 5), 0)\nedges = cv2.Canny(blur, 100, 200)`,
+  q:{q:'ماذا تكتشف خوارزمية Canny؟',o:['الحواف','الألوان','الأصوات'],a:0,e:'تستخرج حدود الأشكال داخل الصورة.'}},
+ {t:'كشف الكائنات',d:'لا يكتفي بتصنيف الصورة، بل يحدد موقع كل كائن بمستطيل وفئته ونسبة الثقة. من أمثلته YOLO.',pts:['المخرجات: مربعات + فئات + ثقة','IoU لقياس تطابق المربعات','YOLO يعالج الصورة في تمريرة واحدة'],
+  code:`# مخرجات نموذجية لكائن واحد\n{\n  "class": "person",\n  "confidence": 0.93,\n  "box": [40, 30, 210, 400]\n}`,
+  q:{q:'ماذا يزيد كشف الكائنات عن التصنيف العادي؟',o:['تحديد مواقع الكائنات','حذف الخلفية','تحويل الصورة لنص'],a:0,e:'يعيد مربعات حول الكائنات مع فئاتها.'}}
+]},
+{id:'ai7',track:'ai',isNew:true,name:'التعلم التعزيزي',ic:'RL',color:'#b45309',desc:'وكيل يتعلم بالتجربة والمكافأة: Q-Learning وأساسياته.',lessons:[
+ {t:'الفكرة الأساسية',d:'يتفاعل الوكيل مع البيئة: يختار فعلًا، فيحصل على مكافأة وينتقل لحالة جديدة. هدفه تعظيم المكافأة الكلية.',pts:['الحالة State والفعل Action والمكافأة Reward','السياسة Policy: كيف يختار الفعل','التوازن بين الاستكشاف والاستغلال'],
+  code:`for episode in range(1000):\n    s = env.reset()\n    done = False\n    while not done:\n        a = policy(s)\n        s, r, done = env.step(a)`,
+  q:{q:'ما هدف الوكيل في التعلم التعزيزي؟',o:['تعظيم المكافأة الكلية','تقليل حجم البيانات','تصنيف الصور'],a:0,e:'يتعلم سلوكًا يحقق أعلى مكافأة تراكمية.'}},
+ {t:'خوارزمية Q-Learning',d:'نخزن قيمة Q لكل زوج (حالة، فعل) ونحدّثها بعد كل خطوة بحسب المكافأة وأفضل قيمة مستقبلية.',pts:['alpha معدل التعلم','gamma وزن المكافآت المستقبلية','epsilon-greedy للاستكشاف'],
+  code:`Q[s][a] += alpha * (r + gamma * max(Q[s_next]) - Q[s][a])`,
+  q:{q:'ماذا يضبط المعامل gamma؟',o:['أهمية المكافآت المستقبلية','حجم البيئة','عدد الحلقات'],a:0,e:'كلما اقترب من 1 اهتم الوكيل بالمستقبل أكثر.'}}
+]}
+);
+
+/* ============ الحالة ============ */
+let done={};
+try{done=JSON.parse(localStorage.getItem('codelab_done')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('codelab_done',JSON.stringify(done))}catch(e){}}
+let profile=null;
+try{profile=JSON.parse(localStorage.getItem('codelab_profile')||'null')}catch(e){}
+const $=s=>document.querySelector(s);
+const key=(c,i)=>c.id+':'+i;
+const cDone=c=>c.lessons.filter((_,i)=>done[key(c,i)]).length;
+const ALL=COURSES.flatMap(c=>c.lessons.map((l,i)=>({c,l,i})));
+let view='home',cur=null,curL=0,tab='all',term='',pf='all',pq=null,score={r:0,t:0},resetArm=false;
+
+function totals(){const t=ALL.length,d=ALL.filter(x=>done[key(x.c,x.i)]).length;return{t,d,p:t?Math.round(d/t*100):0}}
+function refreshSide(){const s=totals();$('#sbTxt').textContent=s.d+' من '+s.t+' درس ('+s.p+'%)';$('#sbBar').style.width=s.p+'%'}
+const nextLesson=()=>{const pri=profile&&ALL.find(x=>x.c.id===profile.subject&&!done[key(x.c,x.i)]);return pri||ALL.find(x=>!done[key(x.c,x.i)])||null};
+
+const HERO_SVG=`<svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="طالب يذاكر البرمجة">
+<rect width="340" height="240" fill="#e9eedf"/>
+<path d="M205 20h70a35 35 0 0 1 35 35v90H170V55a35 35 0 0 1 35-35z" fill="#cfe1e6"/>
+<circle cx="285" cy="62" r="14" fill="#f4e3a6"/>
+<rect x="176" y="92" width="128" height="6" fill="#b9cfd5"/>
+<rect x="0" y="176" width="340" height="64" fill="#d9b98d"/>
+<rect x="0" y="170" width="340" height="9" fill="#c9a574"/>
+<rect x="22" y="110" width="8" height="62" fill="#9c7b55"/><rect x="34" y="120" width="8" height="52" fill="#4f7a64"/><rect x="46" y="104" width="8" height="68" fill="#c4a06f"/><rect x="58" y="116" width="8" height="56" fill="#3d5a7a"/>
+<g transform="translate(150 70)"><circle cx="40" cy="22" r="22" fill="#e0a77f"/><path d="M18 20c0-18 14-26 28-24 12 2 18 12 16 26-6-8-14-12-24-12-8 0-14 4-20 10z" fill="#33231c"/>
+<path d="M0 108c0-30 18-48 42-48s42 18 42 48v8H0z" fill="#23304a"/></g>
+<rect x="150" y="136" width="96" height="46" rx="5" fill="#2b3a35"/>
+<rect x="157" y="142" width="82" height="34" rx="3" fill="#10211b"/>
+<rect x="164" y="148" width="40" height="4" rx="2" fill="#7fc79a"/><rect x="164" y="157" width="58" height="4" rx="2" fill="#bcd6c8"/><rect x="170" y="166" width="30" height="4" rx="2" fill="#e7c36b"/>
+<rect x="136" y="182" width="124" height="6" rx="3" fill="#2b3a35"/>
+<rect x="272" y="150" width="22" height="26" rx="5" fill="#fff"/><path d="M294 156h6a6 6 0 0 1 0 14h-6" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M312 176c-4-22 2-40 10-46 2 22-2 38-10 46zM312 176c-8-14-20-18-28-16 6 12 16 18 28 16z" fill="#5f9467"/>
+<rect x="18" y="186" width="104" height="42" rx="9" fill="#1f4d3a"/>
+<circle cx="30" cy="196" r="2.5" fill="#d9e8d4"/><circle cx="38" cy="196" r="2.5" fill="#d9e8d4"/><circle cx="46" cy="196" r="2.5" fill="#d9e8d4"/>
+<text x="28" y="212" font-family="monospace" font-size="9" fill="#cfe8d6" direction="ltr">for i in range(3):</text>
+<text x="38" y="223" font-family="monospace" font-size="9" fill="#e7c36b" direction="ltr">print(i)</text>
+</svg>`;
+
+function show(v){
+  if(!profile&&v!=='reg')v='reg';
+  view=v;
+  document.body.classList.toggle('noreg',!profile);
+  $('#av').textContent=profile&&profile.name?profile.name.trim().charAt(0):'ط';
+  ['home','paths','practice','progress','course','reg'].forEach(id=>$('#'+id).classList.toggle('on',id===v));
+  const nav=v==='course'?'paths':v;
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===nav));
+  $('#crumb').textContent={home:'الرئيسية',paths:'مسار التعلم',practice:'التمارين',progress:'تقدمي',course:cur?cur.name:'',reg:'التسجيل'}[v];
+  if(v==='reg')renderReg();
+  if(v==='home')renderHome();
+  if(v==='paths')renderPaths();
+  if(v==='practice'){if(!pq)pick();else renderPractice()}
+  if(v==='progress')renderProgress();
+  refreshSide();scrollTo(0,0);
+}
+function card(c){
+  const n=c.lessons.length,d=cDone(c),p=Math.round(d/n*100);
+  return `<button class="cc" data-id="${c.id}"><div class="ic" style="background:${c.color}">${c.ic}</div>
+    <h3>${c.name}${c.isNew?'<span class="new">جديد</span>':''}</h3><p>${c.desc}</p>
+    <div class="bar"><i style="width:${p}%"></i></div><small>${d} / ${n} دروس</small></button>`;
+}
+function bindCards(root){root.querySelectorAll('.cc').forEach(b=>b.onclick=()=>openCourse(b.dataset.id))}
+function openCourse(id,idx){
+  cur=COURSES.find(c=>c.id===id);
+  if(idx==null){const f=cur.lessons.findIndex((_,i)=>!done[key(cur,i)]);idx=f<0?0:f}
+  curL=idx;show('course');renderCourse();
+}
+
+
+/* ---------- التسجيل ---------- */
+const MAJORS=['علوم الحاسب','نظم المعلومات','تكنولوجيا المعلومات','الذكاء الاصطناعي','هندسة البرمجيات','أمن المعلومات','تخصص آخر'];
+function renderReg(){
+  const p=profile||{},ed=!!profile;
+  const opt=(v,t,sel)=>`<option value="${v}" ${sel?'selected':''}>${t}</option>`;
+  const grp=(lbl,tr)=>`<optgroup label="${lbl}">${COURSES.filter(c=>c.track===tr).map(c=>opt(c.id,c.name,p.subject===c.id)).join('')}</optgroup>`;
+  $('#reg').innerHTML=`<div class="regbox"><div class="bx" style="width:48px;height:48px;font-size:18px">&lt;/&gt;</div>
+   <h1>${ed?'تعديل بياناتك':'سجّل بياناتك'}</h1>
+   <p>${ed?'يمكنك تغيير بياناتك في أي وقت.':'أدخل بياناتك لتبدأ المذاكرة.'}</p>
+   <form id="rf" class="panel" novalidate>
+    <div class="fld"><label for="rn">اسم الطالب</label><input id="rn" type="text" autocomplete="name" placeholder="اكتب اسمك الكامل" value="${(p.name||'').replace(/"/g,'&quot;')}"></div>
+    <div class="fld"><label for="ra">السن</label><input id="ra" type="number" inputmode="numeric" min="10" max="80" placeholder="مثال: 20" value="${p.age||''}"></div>
+    <div class="fld"><label for="rm">التخصص</label><select id="rm"><option value="">اختر تخصصك</option>${MAJORS.map(m=>opt(m,m,p.major===m)).join('')}</select></div>
+    <div class="fld"><label for="rs">اسم المادة</label><select id="rs"><option value="">اختر المادة التي تريد البدء بها</option>${grp('الذكاء الاصطناعي','ai')}${grp('لغات البرمجة','lang')}</select></div>
+    <div class="err" id="re"></div>
+    <div class="row" style="margin-top:4px"><button class="btn" type="submit">${ed?'حفظ التعديلات':'ابدأ المذاكرة ←'}</button>${ed?'<button class="btn line" type="button" id="rc">إلغاء</button>':''}</div>
+   </form></div>`;
+  $('#rf').onsubmit=e=>{
+    e.preventDefault();
+    const name=$('#rn').value.trim(),age=parseInt($('#ra').value,10),major=$('#rm').value,subject=$('#rs').value;
+    let m='';
+    if(name.length<2)m='اكتب اسم الطالب.';
+    else if(!(age>=10&&age<=80))m='اكتب سنًا صحيحًا (من 10 إلى 80).';
+    else if(!major)m='اختر التخصص.';
+    else if(!subject)m='اختر اسم المادة.';
+    if(m){$('#re').textContent=m;return}
+    profile={name,age,major,subject};
+    try{localStorage.setItem('codelab_profile',JSON.stringify(profile))}catch(_){}
+    show('home');
+  };
+  if($('#rc'))$('#rc').onclick=()=>show('progress');
+}
+
+/* ---------- الرئيسية ---------- */
+function renderHome(){
+  const s=totals(),nl=nextLesson(),py=COURSES[0];
+  const pyD=cDone(py);
+  $('#home').innerHTML=`
+  <div class="hero">
+   <div>
+    <span class="tag">⌁ مذاكرة بخطوات صغيرة</span>
+    <h1>كل مفهوم برمجي<br><span>يبدأ بخطوة.</span></h1>
+    <p>دروس قصيرة لكل لغات البرمجة ومادة الذكاء الاصطناعي، وتمارين تثبّت الفكرة في ذهنك خطوة واحدة في كل مرة.</p>
+    <div class="hb"><button class="btn" id="goOn">كمّل من هنا ←</button><button class="btn alt" id="goQuiz">جرّب سؤالًا سريعًا</button></div>
+    <div class="note">ⓘ تقدمك محفوظ تلقائيًا على جهازك أثناء المذاكرة.</div>
+   </div>
+   ${HERO_SVG}
+  </div>
+
+  <div class="sh"><div><small>مسارك الحالي</small><h2>${nl?nl.c.name:'أحسنت، أنهيت كل الدروس'}${nl?' – ابدأ من هنا':''}</h2></div><button class="btn line" id="goProg" style="padding:6px 12px;font-size:13px">تفاصيل التقدم</button></div>
+  <div class="two">
+   <div class="panel"><div class="pl"><span>إنجازك المختصر</span><span>🔥</span></div><div class="big">${s.p}<sup>%</sup></div><div class="pl" style="margin-top:4px">${s.d} من ${s.t} درس مكتمل</div><div class="bar"><i style="width:${s.p}%"></i></div></div>
+   <div class="panel nl">${nl?`<small>الدرس التالي · ٥ دقائق</small><h3>${nl.l.t}</h3><p>${nl.l.d}</p><button class="btn" id="startNext">ابدأ الدرس</button>`:`<h3>أنهيت كل الدروس 🎉</h3><p>يمكنك مراجعة أي درس أو التدرب على الأسئلة.</p><button class="btn" id="startNext">ابدأ التدريب</button>`}</div>
+  </div>
+
+  <div class="sh"><div><small>مادة جديدة</small><h2>الذكاء الاصطناعي</h2></div></div>
+  <div class="grid">${COURSES.filter(c=>c.track==='ai').map(card).join('')}</div>
+  <div class="sh"><div><small>اختر لغتك</small><h2>لغات البرمجة</h2></div><button class="btn line" id="allPaths" style="padding:6px 12px;font-size:13px">عرض الكل</button></div>
+  <div class="grid">${COURSES.filter(c=>c.track==='lang').slice(0,4).map(card).join('')}</div>`;
+  bindCards($('#home'));
+  const go=()=>nl?openCourse(nl.c.id,nl.i):show('paths');
+  $('#goOn').onclick=go;$('#startNext').onclick=()=>nl?go():show('practice');
+  $('#goQuiz').onclick=()=>{pq=null;show('practice')};
+  $('#goProg').onclick=()=>show('progress');
+  $('#allPaths').onclick=()=>show('paths');
+}
+
+/* ---------- مسار التعلم ---------- */
+function renderPaths(){
+  const m=c=>(tab==='all'||c.track===tab)&&(!term||(c.name+c.desc).toLowerCase().includes(term));
+  const ai=COURSES.filter(c=>c.track==='ai'&&m(c)),ln=COURSES.filter(c=>c.track==='lang'&&m(c));
+  let h='';
+  if(ai.length)h+=`<div class="sh"><h2>🤖 الذكاء الاصطناعي</h2></div><div class="grid">${ai.map(card).join('')}</div>`;
+  if(ln.length)h+=`<div class="sh"><h2>💻 لغات البرمجة</h2></div><div class="grid">${ln.map(card).join('')}</div>`;
+  $('#pathsBody').innerHTML=h||'<div class="empty">لا توجد نتائج مطابقة، جرّب كلمة أخرى.</div>';
+  bindCards($('#pathsBody'));
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');tab=b.dataset.t;renderPaths()});
+$('#q').oninput=e=>{term=e.target.value.trim().toLowerCase();renderPaths()};
+
+/* ---------- الدرس ---------- */
+function renderCourse(){
+  const c=cur,l=c.lessons[curL],k=key(c,curL);
+  $('#side').innerHTML=`<h3><span class="ic" style="background:${c.color};width:34px;height:34px;font-size:12px;margin:0;border-radius:10px">${c.ic}</span>${c.name}</h3>`+
+   c.lessons.map((x,i)=>`<button class="li ${i===curL?'on':''} ${done[key(c,i)]?'done':''}" data-i="${i}"><span class="dot">${done[key(c,i)]?'✓':''}</span>${x.t}</button>`).join('');
+  $('#side').querySelectorAll('.li').forEach(b=>b.onclick=()=>{curL=+b.dataset.i;renderCourse();scrollTo(0,0)});
+  const isDone=!!done[k];
+  $('#lesson').innerHTML=`<h2>${l.t}</h2><p class="lead">${l.d}</p>
+   <div class="box"><h4>📌 ملخص سريع للمذاكرة</h4><ul>${l.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+   <h4 style="margin:14px 0 0">مثال برمجي</h4>
+   <div class="codewrap"><button class="cp">نسخ</button><pre></pre></div>
+   <div class="qa"><h4>🧠 اختبر نفسك</h4><div class="q">${l.q.q}</div>
+    ${l.q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div class="fb"></div></div>
+   <div class="row">
+    <button class="btn ${isDone?'done':''}" id="mark">${isDone?'✓ تم إنجاز الدرس':'علّم الدرس كمُنجز'}</button>
+    ${curL>0?'<button class="btn line" id="prev">→ الدرس السابق</button>':''}
+    ${curL<c.lessons.length-1?'<button class="btn line" id="next">الدرس التالي ←</button>':''}
+   </div>`;
+  $('#lesson pre').textContent=l.code;
+  $('.cp').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(l.code);b.textContent='تم النسخ ✓'}catch(_){b.textContent='انسخ يدويًا'}setTimeout(()=>b.textContent='نسخ',1500)};
+  const opts=[...document.querySelectorAll('#lesson .opt')];
+  opts.forEach(b=>b.onclick=()=>{
+    if(b.dataset.locked)return;
+    const ok=+b.dataset.i===l.q.a;b.classList.add(ok?'ok':'bad');
+    if(ok){opts.forEach(x=>x.dataset.locked=1);$('#lesson .fb').textContent='✅ إجابة صحيحة! '+l.q.e;done[k]=1;save();refreshSide();
+      const m=$('#mark');m.classList.add('done');m.textContent='✓ تم إنجاز الدرس';
+      const li=document.querySelectorAll('.li')[curL];li.classList.add('done');li.querySelector('.dot').textContent='✓'}
+    else $('#lesson .fb').textContent='❌ إجابة خاطئة، حاول مرة أخرى.';
+  });
+  $('#mark').onclick=()=>{done[k]?delete done[k]:done[k]=1;save();refreshSide();renderCourse()};
+  if($('#prev'))$('#prev').onclick=()=>{curL--;renderCourse();scrollTo(0,0)};
+  if($('#next'))$('#next').onclick=()=>{curL++;renderCourse();scrollTo(0,0)};
+}
+$('#back').onclick=()=>show('paths');
+
+/* ---------- التمارين ---------- */
+function pick(){
+  const pool=ALL.filter(x=>pf==='all'||x.c.track===pf);
+  pq=pool[Math.floor(Math.random()*pool.length)];
+  renderPractice();
+}
+function renderPractice(){
+  const x=pq,q=x.l.q;
+  $('#practice').innerHTML=`
+   <div class="sh" style="margin-top:0"><div><small>تدرّب بأسئلة سريعة من كل المواد</small><h2>التمارين</h2></div><span class="chip">الصحيح ${score.r} من ${score.t}</span></div>
+   <div class="fl">${[['all','الكل'],['lang','لغات البرمجة'],['ai','الذكاء الاصطناعي']].map(([k,n])=>`<button data-f="${k}" class="${pf===k?'on':''}">${n}</button>`).join('')}</div>
+   <div class="panel"><span class="tg">${x.c.name} · ${x.l.t}</span>
+    <div class="q" style="font-weight:600;font-size:17px;margin-bottom:8px">${q.q}</div>
+    ${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div class="fb"></div>
+    <div class="row"><button class="btn" id="nq">السؤال التالي ←</button><button class="btn line" id="gl">اذهب إلى الدرس</button></div></div>`;
+  document.querySelectorAll('#practice .fl button').forEach(b=>b.onclick=()=>{pf=b.dataset.f;pick()});
+  let answered=false;const opts=[...document.querySelectorAll('#practice .opt')];
+  opts.forEach(b=>b.onclick=()=>{
+    if(answered)return;answered=true;
+    const i=+b.dataset.i,ok=i===q.a;score.t++;if(ok)score.r++;
+    b.classList.add(ok?'ok':'bad');opts[q.a].classList.add('ok');
+    $('#practice .fb').textContent=(ok?'✅ إجابة صحيحة! ':'❌ الإجابة الصحيحة موضّحة بالأخضر. ')+q.e;
+    $('#practice .chip').textContent='الصحيح '+score.r+' من '+score.t;
+  });
+  $('#nq').onclick=pick;
+  $('#gl').onclick=()=>openCourse(x.c.id,x.i);
+}
+
+/* ---------- تقدمي ---------- */
+function renderProgress(){
+  const s=totals();
+  $('#progress').innerHTML=`
+   <div class="sh" style="margin-top:0"><div><small>ملخص رحلتك</small><h2>تقدمي</h2></div><button class="btn line" id="editP" style="padding:6px 12px;font-size:13px">تعديل بياناتي</button></div>
+   <div class="panel" style="margin-bottom:14px"><div class="info"><div><small>اسم الطالب</small><b>${profile.name}</b></div><div><small>السن</small><b>${profile.age}</b></div><div><small>التخصص</small><b>${profile.major}</b></div><div><small>المادة</small><b>${(COURSES.find(c=>c.id===profile.subject)||{}).name||''}</b></div></div></div>
+   <div class="panel" style="margin-bottom:14px"><div class="pl"><span>الإنجاز الكلي</span><span>${s.d} / ${s.t}</span></div><div class="big">${s.p}<sup>%</sup></div><div class="bar"><i style="width:${s.p}%"></i></div></div>
+   <div class="panel">${COURSES.map(c=>{const n=c.lessons.length,d=cDone(c);return `<div class="pr"><div class="ic" style="background:${c.color}">${c.ic}</div><div class="m"><b style="font-size:14.5px">${c.name}</b><div class="bar"><i style="width:${Math.round(d/n*100)}%"></i></div></div><span style="color:var(--mut);font-size:13px">${d}/${n}</span></div>`}).join('')}</div>
+   <div class="row"><button class="btn line" id="reset">مسح تقدمي</button></div>`;
+  $('#editP').onclick=()=>show('reg');
+  $('#reset').onclick=e=>{
+    if(!resetArm){resetArm=true;e.target.textContent='اضغط مرة أخرى للتأكيد';return}
+    resetArm=false;done={};save();renderProgress();refreshSide();
+  };
+}
+
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+show('home');
+</script>
+</body>
+</html>
